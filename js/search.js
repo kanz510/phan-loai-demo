@@ -1,9 +1,10 @@
-// Widget 1: Ô tìm kiếm Liquid Glass nở ra, gợi ý tức thì và lọc danh sách
+// Widget 1: Ô tìm kiếm Liquid Glass full-width, gợi ý tức thì theo tên khách / món hàng
 window.initSearchWidget = function initSearchWidget(config) {
   const wrap = document.getElementById("searchWrap");
   const input = document.getElementById("searchInput");
   const clearBtn = document.getElementById("searchClear");
   const dropdown = document.getElementById("searchDropdown");
+  if (!wrap || !input || !dropdown) return;
 
   function renderSuggestions(query) {
     const q = query.trim().toLowerCase();
@@ -30,9 +31,9 @@ window.initSearchWidget = function initSearchWidget(config) {
 
     dropdown.innerHTML = matches.map(function (o) {
       return (
-        '<button type="button" class="search-suggestion" role="option" data-pick="' + config.escapeHtml(o.customer) + '">' +
-        '<span><strong>' + config.escapeHtml(o.customer) + '</strong><br><small>' + config.escapeHtml(o.items) + '</small></span>' +
-        '<span>' + config.formatCurrency(o.amount) + '</span>' +
+        '<button type="button" class="search-suggestion" role="option" data-pick="' + window.DemoStore.escapeHtml(o.customer) + '">' +
+          '<span><strong>' + window.DemoStore.escapeHtml(o.customer) + '</strong><br><small>' + window.DemoStore.escapeHtml(o.items) + '</small></span>' +
+          '<span>' + window.DemoStore.formatCurrency(o.amount) + '</span>' +
         '</button>'
       );
     }).join("");
@@ -41,23 +42,29 @@ window.initSearchWidget = function initSearchWidget(config) {
 
   input.addEventListener("focus", function () {
     wrap.classList.add("is-expanded");
-    if (input.value.trim()) {
-      renderSuggestions(input.value);
-    }
+    if (input.value.trim()) renderSuggestions(input.value);
   });
 
   input.addEventListener("input", function () {
     const val = input.value;
     clearBtn.hidden = val.length === 0;
-    config.onSearchChange(val);
+    if (config.onSearchChange) config.onSearchChange(val);
     renderSuggestions(val);
+  });
+
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && config.onSubmit) {
+      e.preventDefault();
+      dropdown.hidden = true;
+      config.onSubmit(input.value);
+    }
   });
 
   clearBtn.addEventListener("click", function () {
     input.value = "";
     clearBtn.hidden = true;
     dropdown.hidden = true;
-    config.onSearchChange("");
+    if (config.onSearchChange) config.onSearchChange("");
     input.focus();
   });
 
@@ -68,15 +75,14 @@ window.initSearchWidget = function initSearchWidget(config) {
     input.value = picked;
     clearBtn.hidden = false;
     dropdown.hidden = true;
-    config.onSearchChange(picked);
+    if (config.onSelectSuggestion) config.onSelectSuggestion(picked);
+    else if (config.onSearchChange) config.onSearchChange(picked);
   });
 
   document.addEventListener("click", function (e) {
     if (!wrap.contains(e.target)) {
       dropdown.hidden = true;
-      if (!input.value.trim()) {
-        wrap.classList.remove("is-expanded");
-      }
+      if (!input.value.trim()) wrap.classList.remove("is-expanded");
     }
   });
 };
