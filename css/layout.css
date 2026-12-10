@@ -1185,3 +1185,11 @@ button.glass-pill[data-card-act="toggle-status"] {
   min-width: 44px;
   min-height: 44px;
 }
+
+.skip-link { position: absolute; left: -100vw; }
+.skip-link:focus { left: 8px; top: 8px; z-index: 100; }
+[hidden] { display: none !important; }
+@media (max-width: 719px) {
+  button, a.glass-pill, .app-nav a, summary { min-width: 44px; min-height: 44px !important; }
+  .commission-banner a { color: inherit; display: flex; flex-wrap: wrap; align-items: center; gap: .25em; min-height: 44px; }
+}

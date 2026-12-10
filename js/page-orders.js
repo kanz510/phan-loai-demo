@@ -4,7 +4,7 @@
   let orders = window.DemoStore.loadOrders();
 
   const params = new URLSearchParams(window.location.search);
-  let statusFilter = params.get("status") || "all";
+  let statusFilter = params.get("status") || (params.get("commission") === "unreceived" ? "unreceived" : "all");
   let searchQuery = params.get("q") || "";
   let sortMode = "newest";
   let dateMode = "all";
@@ -36,7 +36,8 @@
   function getFilteredAndSorted() {
     const q = searchQuery.trim().toLowerCase();
     const list = orders.filter(function (o) {
-      if (statusFilter !== "all" && o.status !== statusFilter) return false;
+      if (statusFilter === "unreceived" && !window.DemoStore.isUnreceived(o)) return false;
+      if (statusFilter !== "unreceived" && statusFilter !== "all" && o.status !== statusFilter) return false;
       if (q) {
         const hit =
           o.customer.toLowerCase().includes(q) ||
@@ -106,9 +107,13 @@
     nextPageBtn.disabled = currentPage >= totalPages;
 
     statusPillsEl.querySelectorAll("[data-status]").forEach(function (el) {
+      const key = el.dataset.status;
+      const count = orders.filter(o => key === "all" || (key === "unreceived" ? window.DemoStore.isUnreceived(o) : o.status === key)).length;
+      el.textContent = (key === "all" ? "Tất cả" : key === "unreceived" ? "Chưa Hoa Hồng" : key) + " " + count;
       el.classList.toggle("is-active", el.getAttribute("data-status") === statusFilter);
     });
 
+    document.getElementById("deliveryFilter").value = statusFilter === "unreceived" ? "all" : statusFilter;
     if (pageItems.length === 0) {
       cardsListEl.innerHTML = '<div class="empty-state glass-card-lite">Không có đơn hàng nào khớp bộ lọc.</div>';
       tableBodyEl.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">Không có đơn hàng nào khớp bộ lọc.</td></tr>';
@@ -190,6 +195,8 @@
     currentPage = 1;
     render();
   });
+
+  document.getElementById("deliveryFilter").onchange = function () { statusFilter = this.value; currentPage = 1; render(); };
 
   filterToggleBtn.addEventListener("click", function () {
     filterPanel.hidden = !filterPanel.hidden;

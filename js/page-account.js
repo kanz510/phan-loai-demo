@@ -78,10 +78,6 @@
     window.DemoShell.showToast(settings.emKemVisible ? "Đã hiện Em Kem" : "Đã ẩn Em Kem");
   });
 
-  document.getElementById("resetSampleBtn").addEventListener("click", function () {
-    window.DemoStore.resetOrders();
-    window.DemoShell.showToast("Đã khôi phục 12 đơn mẫu tiếng Việt");
-  });
 
   window.DemoShell.init({
     getOrders: function () { return window.DemoStore.loadOrders(); }

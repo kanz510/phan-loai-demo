@@ -1,6 +1,6 @@
 // Shared state store (localStorage, offline demo only - no Supabase)
 window.DemoStore = (function () {
-  const ORDERS_KEY = "may_demo_orders_v03";
+  const ORDERS_KEY = "may_demo_orders_v05";
   const SETTINGS_KEY = "may_demo_settings_v03";
 
   const DEFAULT_SETTINGS = {
@@ -217,6 +217,7 @@ window.DemoStore = (function () {
   applySettingsToDom(loadSettings());
 
   return {
+    isUnreceived: function (order) { return order.status !== "Đã hủy" && Number(order.commission || 0) === 0; },
     loadOrders: loadOrders,
     saveOrders: saveOrders,
     resetOrders: resetOrders,
