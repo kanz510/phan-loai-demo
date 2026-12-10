@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Phân Loại Đơn Hàng · Liquid Glass iPhone Demo</title>
+  <title>Quản Lý Đơn Hàng Của May · Liquid Glass Demo</title>
   <link rel="icon" type="image/svg+xml" href="./kem-may-logo.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="stylesheet" href="./css/glass.css">
@@ -17,69 +17,78 @@
     <div class="top-bar-inner">
       <div class="top-row">
         <div class="brand">
-          <div class="brand-badge" aria-hidden="true">LG</div>
-          <div>
-            <h1 class="brand-title">Phân Loại Đơn</h1>
-            <p class="brand-sub">Liquid Glass</p>
+          <div class="brand-badge" aria-hidden="true">
+            <img src="./kem-may-logo.svg" alt="" width="32" height="32">
+          </div>
+          <div class="brand-text">
+            <h1 class="brand-title">QUẢN LÝ ĐƠN HÀNG CỦA MAY</h1>
+            <p class="brand-sub">Gọn đơn hàng · Rõ thanh toán</p>
           </div>
         </div>
 
-        <div class="top-controls">
-          <!-- Pill đổi màu nhấn 4 chấm -->
-          <div class="theme-picker-wrap" id="themePickerWrap">
-            <button type="button" id="themeBtn" class="glass-pill theme-pill" aria-expanded="false" aria-label="Đổi màu chủ đề">
-              <span class="theme-dots-mini" aria-hidden="true">
-                <i style="background:#0a84ff"></i>
-                <i style="background:#7c3aed"></i>
-                <i style="background:#f43f5e"></i>
-                <i style="background:#10b981"></i>
-              </span>
-            </button>
-            <div id="themePopover" class="theme-popover glass-surface theme-glow spring-pop" hidden>
-              <p class="theme-popover-title">Màu nhấn &amp; ánh sáng</p>
-              <div class="theme-swatches" id="themeSwatches">
-                <button type="button" class="swatch-btn is-selected" data-accent="#0a84ff" data-rgb="10, 132, 255" style="background:#0a84ff" aria-label="Xanh Apple"></button>
-                <button type="button" class="swatch-btn" data-accent="#7c3aed" data-rgb="124, 58, 237" style="background:#7c3aed" aria-label="Tím Lavender"></button>
-                <button type="button" class="swatch-btn" data-accent="#f43f5e" data-rgb="244, 63, 94" style="background:#f43f5e" aria-label="Hồng San Hô"></button>
-                <button type="button" class="swatch-btn" data-accent="#10b981" data-rgb="16, 185, 129" style="background:#10b981" aria-label="Ngọc Lục Bảo"></button>
-              </div>
+        <!-- Pill đổi màu nhấn 4 chấm -->
+        <div class="theme-picker-wrap" id="themePickerWrap">
+          <button type="button" id="themeBtn" class="glass-pill theme-pill" aria-expanded="false" aria-label="Đổi màu chủ đề">
+            <span class="theme-dots-mini" aria-hidden="true">
+              <i style="background:#0a84ff"></i>
+              <i style="background:#7c3aed"></i>
+              <i style="background:#f43f5e"></i>
+              <i style="background:#10b981"></i>
+            </span>
+          </button>
+          <div id="themePopover" class="theme-popover glass-surface theme-glow spring-pop" hidden>
+            <p class="theme-popover-title">Màu nhấn &amp; ánh sáng</p>
+            <div class="theme-swatches" id="themeSwatches">
+              <button type="button" class="swatch-btn is-selected" data-accent="#0a84ff" data-rgb="10, 132, 255" style="background:#0a84ff" aria-label="Xanh Apple"></button>
+              <button type="button" class="swatch-btn" data-accent="#7c3aed" data-rgb="124, 58, 237" style="background:#7c3aed" aria-label="Tím Lavender"></button>
+              <button type="button" class="swatch-btn" data-accent="#f43f5e" data-rgb="244, 63, 94" style="background:#f43f5e" aria-label="Hồng San Hô"></button>
+              <button type="button" class="swatch-btn" data-accent="#10b981" data-rgb="16, 185, 129" style="background:#10b981" aria-label="Ngọc Lục Bảo"></button>
             </div>
           </div>
-
-          <button type="button" id="actionsBtn" class="glass-pill actions-btn" aria-expanded="false" aria-haspopup="dialog" aria-label="Mở menu thao tác">
-            <span>Thao tác</span>
-            <span aria-hidden="true">•••</span>
-          </button>
-
-          <button type="button" id="addOrderBtn" class="glass-pill is-primary add-btn" aria-label="Thêm đơn hàng mới">+ Thêm</button>
         </div>
       </div>
 
-      <!-- Ô tìm kiếm Liquid Glass nở nhẹ khi chạm -->
-      <div class="search-wrap" id="searchWrap">
-        <div class="search-box">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="7"></circle>
-            <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input
-            id="searchInput"
-            class="search-input"
-            type="search"
-            placeholder="Tìm tên khách, món mỹ phẩm..."
-            autocomplete="off"
-            aria-label="Tìm kiếm đơn hàng theo tên khách hoặc món hàng"
-          >
-          <button type="button" id="searchClear" class="search-clear" aria-label="Xóa tìm kiếm" hidden>×</button>
+      <!-- Hàng tìm kiếm + Thao tác + Thêm -->
+      <div class="search-action-row">
+        <div class="search-wrap" id="searchWrap">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              id="searchInput"
+              class="search-input"
+              type="search"
+              placeholder="Tìm tên khách, món mỹ phẩm..."
+              autocomplete="off"
+              aria-label="Tìm kiếm đơn hàng theo tên khách hoặc món hàng"
+            >
+            <button type="button" id="searchClear" class="search-clear" aria-label="Xóa tìm kiếm" hidden>×</button>
+          </div>
+          <div id="searchDropdown" class="search-dropdown glass-surface spring-pop" role="listbox" hidden></div>
         </div>
-        <div id="searchDropdown" class="search-dropdown glass-surface spring-pop" role="listbox" hidden></div>
+
+        <button type="button" id="actionsBtn" class="glass-pill actions-btn" aria-expanded="false" aria-haspopup="dialog" aria-label="Mở menu thao tác">
+          <span>Thao tác</span>
+        </button>
+
+        <button type="button" id="addOrderBtn" class="glass-pill is-primary add-btn" aria-label="Thêm đơn hàng mới">+ Thêm</button>
       </div>
+
+      <!-- Điều hướng 4 mục như web gốc -->
+      <nav class="app-nav" id="appNav" aria-label="Điều hướng chính">
+        <button type="button" class="nav-pill is-active" data-tab="overview" aria-current="page">Tổng quan</button>
+        <button type="button" class="nav-pill" data-tab="orders">Đơn hàng</button>
+        <button type="button" class="nav-pill" data-tab="add">Thêm đơn</button>
+        <button type="button" class="nav-pill" data-tab="account">Tài khoản</button>
+      </nav>
     </div>
   </header>
 
   <div class="app-shell">
     <!-- Thẻ tổng quan Liquid Glass -->
-    <section class="overview-card glass-surface theme-glow" aria-label="Tổng quan đơn hàng">
+    <section id="overviewSection" class="overview-card glass-surface theme-glow" aria-label="Tổng quan đơn hàng">
       <div class="overview-head">
         <h2 class="overview-title">Tổng quan</h2>
         <span class="result-count" id="overviewSubtitle">Tất cả đơn</span>
@@ -104,30 +113,55 @@
       </div>
     </section>
 
-    <!-- Thông báo xếp chồng (chạm tách/gộp) -->
-    <section class="noti-stack-wrap" aria-label="Thông báo đơn mới">
+    <!-- Thông báo xếp chồng (chỉ hiện thẻ có nội dung thật, không hiện thẻ trống) -->
+    <section id="notiSection" class="noti-stack-wrap" aria-label="Thông báo đơn mới">
       <div id="notiStack" class="noti-stack" role="button" tabindex="0" aria-expanded="false"></div>
     </section>
 
-    <!-- Thanh lọc trạng thái chạm >= 44px -->
-    <div class="filter-bar">
-      <div class="filter-pills" id="filterPills" role="group" aria-label="Lọc trạng thái giao hàng">
-        <button type="button" class="glass-pill is-active" data-filter="all">Tất cả</button>
-        <button type="button" class="glass-pill" data-filter="delivered">Đã giao</button>
-        <button type="button" class="glass-pill" data-filter="pending">Chưa giao</button>
+    <!-- Khối Danh sách đơn hàng -->
+    <section id="ordersSection" class="orders-section" aria-label="Danh sách đơn hàng">
+      <div class="filter-bar">
+        <div class="filter-pills" id="filterPills" role="group" aria-label="Lọc trạng thái giao hàng">
+          <button type="button" class="glass-pill is-active" data-filter="all">Tất cả</button>
+          <button type="button" class="glass-pill" data-filter="delivered">Đã giao</button>
+          <button type="button" class="glass-pill" data-filter="pending">Chưa giao</button>
+        </div>
+        <span class="result-count" id="resultCount">0 đơn</span>
       </div>
-      <span class="result-count" id="resultCount">0 đơn</span>
-    </div>
 
-    <!-- Danh sách 1 cột dạng thẻ kính -->
-    <main id="ordersList" class="orders-list" aria-live="polite"></main>
+      <main id="ordersList" class="orders-list" aria-live="polite"></main>
+    </section>
+
+    <!-- Tab Tài khoản (chỉ giao diện demo, không nối Supabase) -->
+    <section id="accountSection" class="account-card glass-surface theme-glow" aria-label="Tài khoản demo" hidden>
+      <div class="account-head">
+        <img src="./kem-may-logo.svg" alt="Kem &amp; May" width="48" height="48" class="account-avatar">
+        <div>
+          <h2 class="account-name">May · Tài khoản Demo</h2>
+          <p class="account-role">Chế độ Demo cục bộ · Không nối Supabase</p>
+        </div>
+      </div>
+      <div class="account-info-list">
+        <div class="detail-field">
+          <div class="detail-field-label">Trạng thái đồng bộ</div>
+          <div class="detail-field-value">Offline Demo (12 đơn mẫu tiếng Việt)</div>
+        </div>
+        <div class="detail-field">
+          <div class="detail-field-label">Lưu ý dữ liệu</div>
+          <div class="detail-field-value">Mọi thao tác thêm / sửa / xóa chỉ chạy trên trình duyệt, không ghi lên máy chủ thật.</div>
+        </div>
+      </div>
+      <div class="account-actions">
+        <button type="button" id="resetSampleBtn" class="glass-pill is-primary">Khôi phục 12 đơn mẫu</button>
+      </div>
+    </section>
 
     <footer class="app-footer">
-      demo-liquid-glass-iphone, chỉ demo.
+      demo-liquid-glass-iphone v0.2, chỉ demo.
     </footer>
   </div>
 
-  <!-- Bottom Sheet thao tác trượt từ dưới lên (chạm >= 44px, chừa thanh Home) -->
+  <!-- Bottom Sheet thao tác trượt từ dưới lên -->
   <div id="actionsBackdrop" class="sheet-backdrop" hidden></div>
   <section id="actionsSheet" class="bottom-sheet glass-surface theme-glow" role="dialog" aria-modal="true" aria-label="Menu thao tác" hidden>
     <div class="sheet-grabber" aria-hidden="true"></div>
@@ -158,8 +192,8 @@
     <button type="button" id="closeSheetBtn" class="glass-pill sheet-cancel">Đóng</button>
   </section>
 
-  <!-- Modal Thêm / Sửa đơn hàng -->
-  <dialog id="orderModal" class="glass-modal">
+  <!-- Modal Thêm / Sửa đơn hàng kiểu Liquid Glass -->
+  <dialog id="orderModal" class="glass-modal liquid-dialog">
     <form id="orderForm" method="dialog">
       <div class="modal-header">
         <h2 id="modalTitle">Thêm đơn hàng mới</h2>
@@ -200,6 +234,18 @@
         <button type="submit" class="glass-pill is-primary">Lưu đơn</button>
       </div>
     </form>
+  </dialog>
+
+  <!-- Modal xác nhận xóa đơn hàng kiểu Liquid Glass -->
+  <dialog id="confirmDeleteModal" class="glass-modal liquid-dialog" aria-labelledby="confirmDeleteTitle">
+    <div class="modal-header">
+      <h2 id="confirmDeleteTitle">Xác nhận xóa đơn hàng</h2>
+    </div>
+    <div id="confirmDeleteBody" class="confirm-delete-body"></div>
+    <div class="modal-footer">
+      <button type="button" id="cancelDeleteBtn" class="glass-pill">Hủy</button>
+      <button type="button" id="confirmDeleteBtn" class="glass-pill is-danger-solid">Xóa chắc chắn</button>
+    </div>
   </dialog>
 
   <div id="toast" class="toast glass-surface theme-glow" role="status" aria-live="polite"></div>

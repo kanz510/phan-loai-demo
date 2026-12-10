@@ -1,15 +1,28 @@
-// Core app state, rendering, CRUD modal, theme picker & stacked notifications
+// Core app state, 4-tab navigation, Liquid Glass delete confirmation, rendering & CRUD
 (function () {
-  let orders = (window.SAMPLE_ORDERS || []).map(function (item) {
-    return Object.assign({}, item);
-  });
+  function cloneSampleOrders() {
+    return (window.SAMPLE_ORDERS || []).map(function (item) {
+      return Object.assign({}, item);
+    });
+  }
+
+  let orders = cloneSampleOrders();
   let notifications = (window.SAMPLE_NOTIFICATIONS || []).slice();
 
+  let currentTab = "overview"; // 'overview' | 'orders' | 'account'
   let currentFilter = "all"; // 'all' | 'delivered' | 'pending'
   let searchQuery = "";
   let expandedOrderId = null;
   let selectedIds = new Set();
   let editingId = null;
+  let pendingDeleteIds = [];
+  let notiExpanded = false;
+
+  const appNavEl = document.getElementById("appNav");
+  const overviewSectionEl = document.getElementById("overviewSection");
+  const notiSectionEl = document.getElementById("notiSection");
+  const ordersSectionEl = document.getElementById("ordersSection");
+  const accountSectionEl = document.getElementById("accountSection");
 
   const ordersListEl = document.getElementById("ordersList");
   const filterPillsEl = document.getElementById("filterPills");
@@ -28,6 +41,11 @@
   const fieldPayment = document.getElementById("fieldPayment");
   const fieldAmount = document.getElementById("fieldAmount");
   const fieldStatus = document.getElementById("fieldStatus");
+
+  const confirmDeleteModal = document.getElementById("confirmDeleteModal");
+  const confirmDeleteBodyEl = document.getElementById("confirmDeleteBody");
+  const cancelDeleteBtn = document.getElementById("cancelDeleteBtn");
+  const confirmDeleteBtn = document.getElementById("confirmDeleteBtn");
 
   const toastEl = document.getElementById("toast");
   let toastTimer = null;
@@ -53,6 +71,39 @@
       toastEl.classList.remove("is-visible");
     }, 2400);
   }
+
+  function switchTab(tab) {
+    if (tab === "add") {
+      openAddModal();
+      return;
+    }
+    currentTab = tab;
+    appNavEl.querySelectorAll(".nav-pill").forEach(function (btn) {
+      const active = btn.getAttribute("data-tab") === tab;
+      btn.classList.toggle("is-active", active);
+      if (active) btn.setAttribute("aria-current", "page");
+      else btn.removeAttribute("aria-current");
+    });
+
+    overviewSectionEl.hidden = tab !== "overview";
+    notiSectionEl.hidden = tab !== "overview" || notifications.length === 0;
+    ordersSectionEl.hidden = tab === "account";
+    accountSectionEl.hidden = tab !== "account";
+  }
+
+  appNavEl.addEventListener("click", function (e) {
+    const btn = e.target.closest("[data-tab]");
+    if (!btn) return;
+    switchTab(btn.getAttribute("data-tab"));
+  });
+
+  document.getElementById("resetSampleBtn").addEventListener("click", function () {
+    orders = cloneSampleOrders();
+    selectedIds.clear();
+    expandedOrderId = null;
+    renderOrders();
+    showToast("Đã khôi phục 12 đơn mẫu");
+  });
 
   function getFilteredOrders() {
     const q = searchQuery.trim().toLowerCase();
@@ -114,8 +165,11 @@
               '</div>' +
               '<span class="status-badge ' + badgeClass + '">' + badgeText + '</span>' +
             '</div>' +
-            '<div class="order-bottom-line">' +
+            '<div class="order-mid-line">' +
               '<div class="order-items-preview">' + escapeHtml(o.items) + '</div>' +
+            '</div>' +
+            '<div class="order-bottom-line">' +
+              '<span class="payment-pill">' + escapeHtml(o.payment) + '</span>' +
               '<div class="order-amount">' + formatCurrency(o.amount) + '</div>' +
             '</div>' +
           '</div>' +
@@ -126,7 +180,7 @@
                 '<div class="detail-field"><div class="detail-field-label">Phương thức thanh toán</div><div class="detail-field-value">' + escapeHtml(o.payment) + '</div></div>' +
                 '<div class="detail-field"><div class="detail-field-label">Số tiền &amp; Trạng thái</div><div class="detail-field-value">' + formatCurrency(o.amount) + ' · ' + badgeText + '</div></div>' +
               '</div>' +
-              '<div class="detail-field" style="margin-top:10px;"><div class="detail-field-label">Món đã mua</div><div class="detail-field-value">' + escapeHtml(o.items) + '</div></div>' +
+              '<div class="detail-field" style="margin-top:8px;"><div class="detail-field-label">Món đã mua</div><div class="detail-field-value">' + escapeHtml(o.items) + '</div></div>' +
               '<div class="order-card-actions">' +
                 '<button type="button" class="glass-pill" data-card-act="toggle-status" data-id="' + escapeHtml(o.id) + '">' + (o.delivered ? "Đánh dấu Chưa giao" : "Đánh dấu Đã giao") + '</button>' +
                 '<button type="button" class="glass-pill" data-card-act="edit" data-id="' + escapeHtml(o.id) + '">Sửa</button>' +
@@ -140,7 +194,7 @@
     }).join("");
   }
 
-  // Click trên danh sách đơn (mở/thu gọn, checkbox, sửa, xóa, đổi trạng thái)
+  // Click trên danh sách đơn
   ordersListEl.addEventListener("click", function (e) {
     const check = e.target.closest("[data-check]");
     if (check) {
@@ -166,7 +220,7 @@
       } else if (act === "edit") {
         openEditModal(id);
       } else if (act === "delete") {
-        deleteOrderByIds([id]);
+        requestDeleteConfirmation([id]);
       } else if (act === "collapse") {
         expandedOrderId = null;
         renderOrders();
@@ -180,6 +234,48 @@
       expandedOrderId = expandedOrderId === id ? null : id;
       renderOrders();
     }
+  });
+
+  // Hộp thoại xác nhận trước khi xóa
+  function requestDeleteConfirmation(ids) {
+    const targets = orders.filter(function (o) { return ids.indexOf(o.id) !== -1; });
+    if (targets.length === 0) return;
+
+    pendingDeleteIds = targets.map(function (o) { return o.id; });
+
+    if (targets.length === 1) {
+      const o = targets[0];
+      confirmDeleteBodyEl.innerHTML =
+        '<p style="margin:0;">Bạn có chắc chắn muốn xóa đơn hàng này?</p>' +
+        '<div class="confirm-order-box">' +
+          '<strong>' + escapeHtml(o.customer) + '</strong>' +
+          '<span>' + escapeHtml(o.items) + '</span>' +
+          '<strong style="color:var(--danger);">' + formatCurrency(o.amount) + '</strong>' +
+        '</div>';
+    } else {
+      const names = targets.slice(0, 3).map(function (o) { return escapeHtml(o.customer); }).join(", ");
+      const more = targets.length > 3 ? " và " + (targets.length - 3) + " đơn khác" : "";
+      confirmDeleteBodyEl.innerHTML =
+        '<p style="margin:0;">Bạn sắp xóa <strong>' + targets.length + ' đơn hàng</strong> đã chọn:</p>' +
+        '<div class="confirm-order-box">' +
+          '<span>' + names + more + '</span>' +
+        '</div>';
+    }
+
+    confirmDeleteModal.showModal();
+  }
+
+  cancelDeleteBtn.addEventListener("click", function () {
+    pendingDeleteIds = [];
+    confirmDeleteModal.close();
+  });
+
+  confirmDeleteBtn.addEventListener("click", function () {
+    if (pendingDeleteIds.length > 0) {
+      deleteOrderByIds(pendingDeleteIds);
+    }
+    pendingDeleteIds = [];
+    confirmDeleteModal.close();
   });
 
   function deleteOrderByIds(ids) {
@@ -267,10 +363,11 @@
     }
 
     orderModal.close();
+    if (currentTab === "account") switchTab("orders");
     renderOrders();
   });
 
-  // Widget 5: Đổi màu theme & glow
+  // Pill đổi màu theme & glow
   const themeWrap = document.getElementById("themePickerWrap");
   const themeBtn = document.getElementById("themeBtn");
   const themePopover = document.getElementById("themePopover");
@@ -306,10 +403,18 @@
     }
   });
 
-  // Widget 6: Thông báo xếp chồng
+  // Thông báo xếp chồng: chỉ hiện thẻ có nội dung thật, không hiện thẻ trống
   const notiStack = document.getElementById("notiStack");
   function renderNotifications() {
-    notiStack.innerHTML = notifications.map(function (n) {
+    if (notifications.length === 0) {
+      notiSectionEl.hidden = true;
+      notiStack.innerHTML = "";
+      return;
+    }
+
+    notiSectionEl.hidden = currentTab !== "overview";
+    const visibleList = notiExpanded ? notifications : notifications.slice(0, 1);
+    const cardsHtml = visibleList.map(function (n) {
       return (
         '<div class="noti-card glass-surface">' +
           '<div><strong>' + escapeHtml(n.title) + '</strong> · <span>' + escapeHtml(n.detail) + '</span></div>' +
@@ -317,12 +422,32 @@
         '</div>'
       );
     }).join("");
+
+    let footerPill = "";
+    if (!notiExpanded && notifications.length > 1) {
+      footerPill =
+        '<div class="noti-summary-pill glass-card-lite">' +
+          '<span>Còn ' + (notifications.length - 1) + ' thông báo mới khác</span>' +
+          '<span>Chạm để mở ▾</span>' +
+        '</div>';
+    } else if (notiExpanded && notifications.length > 1) {
+      footerPill =
+        '<div class="noti-summary-pill glass-card-lite">' +
+          '<span>Đang hiện đủ ' + notifications.length + ' thông báo</span>' +
+          '<span>Thu gọn ▴</span>' +
+        '</div>';
+    }
+
+    notiStack.innerHTML = cardsHtml + footerPill;
   }
 
   function toggleNotiStack() {
-    const expanded = notiStack.classList.toggle("is-expanded");
-    notiStack.setAttribute("aria-expanded", String(expanded));
+    if (notifications.length <= 1) return;
+    notiExpanded = !notiExpanded;
+    notiStack.setAttribute("aria-expanded", String(notiExpanded));
+    renderNotifications();
   }
+
   notiStack.addEventListener("click", toggleNotiStack);
   notiStack.addEventListener("keydown", function (e) {
     if (e.key === "Enter" || e.key === " ") {
@@ -336,6 +461,7 @@
     getOrders: function () { return orders; },
     onSearchChange: function (q) {
       searchQuery = q;
+      if (currentTab === "account") switchTab("orders");
       renderOrders();
     },
     escapeHtml: escapeHtml,
@@ -346,9 +472,9 @@
     getFilteredOrders: getFilteredOrders,
     onDeleteSelected: function () {
       if (selectedIds.size > 0) {
-        deleteOrderByIds(Array.from(selectedIds));
+        requestDeleteConfirmation(Array.from(selectedIds));
       } else if (expandedOrderId) {
-        deleteOrderByIds([expandedOrderId]);
+        requestDeleteConfirmation([expandedOrderId]);
       } else {
         showToast("Hãy tick chọn đơn hoặc mở 1 đơn trước khi xóa");
       }
