@@ -159,7 +159,7 @@ window.DemoShell = (function () {
     backdrop.addEventListener("click", closeSheet);
     closeBtn.addEventListener("click", closeSheet);
 
-    sheet.addEventListener("click", function (e) {
+    sheet.addEventListener("click", async function (e) {
       const item = e.target.closest("[data-action]");
       if (!item) return;
       const act = item.getAttribute("data-action");
@@ -171,15 +171,21 @@ window.DemoShell = (function () {
           orders.map(function (o) {
             return "- " + o.customer + " | " + o.items + " | " + o.payment + " | " + window.DemoStore.formatCurrency(o.amount) + " | " + o.status;
           }).join("\n");
-        if (act === "share" && navigator.share) {
-          navigator.share({ title: "Quản lý đơn hàng của May", text: text }).catch(function () {});
-        } else if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).catch(function () {});
-          showToast(act === "share" ? "Đã copy nội dung chia sẻ!" : "Đã copy tóm tắt " + orders.length + " đơn!");
-        } else {
-          showToast("Đã copy tóm tắt " + orders.length + " đơn!");
-        }
         closeSheet();
+        if (act === "share" && navigator.share) {
+          try {
+            await navigator.share({ title: "Quản lý đơn hàng của May", text: text });
+            return;
+          } catch (error) {
+            if (error.name === "AbortError") return;
+          }
+        }
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(act === "share" ? "Đã sao chép nội dung chia sẻ!" : "Đã sao chép tóm tắt " + orders.length + " đơn!");
+        } catch {
+          showToast("Không thể sao chép nội dung.");
+        }
       } else if (act === "export-csv") {
         window.DemoStore.exportCsv(orders);
         showToast("Đã xuất file don-hang-may-demo.csv");

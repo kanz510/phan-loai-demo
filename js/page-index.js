@@ -35,7 +35,7 @@
     document.getElementById("statPending").textContent = String(s.pending);
     document.getElementById("statCancelled").textContent = String(s.cancelled);
     document.getElementById("statCommission").textContent = window.DemoStore.formatCurrency(s.commissionReceived);
-    document.getElementById("statCommissionExpected").textContent = "Dự kiến: " + window.DemoStore.formatCurrency(s.commissionExpected);
+    document.getElementById("statCommissionExpected").textContent = "Tổng hoa hồng dự kiến: " + window.DemoStore.formatCurrency(s.commissionExpected);
   }
 
   function renderNotifications() {
@@ -97,6 +97,8 @@
       else selectedIds.delete(id);
       return;
     }
+
+    if (e.target.closest(".order-check-target")) return;
 
     const actBtn = e.target.closest("[data-card-act]");
     if (actBtn) {
