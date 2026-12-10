@@ -7,9 +7,10 @@
   <link rel="icon" type="image/svg+xml" href="./kem-may-logo.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="stylesheet" href="./css/glass.css?v=0.3.2">
-  <link rel="stylesheet" href="./css/layout.css?v=0.4">
+  <link rel="stylesheet" href="./css/layout.css?v=0.5">
 </head>
 <body data-page="orders">
+  <a class="skip-link" href="#main">Đi đến nội dung</a>
   <div class="bg-canvas" aria-hidden="true"></div>
 
   <div class="app-masthead">
@@ -19,32 +20,11 @@
         <img src="./kem-may-logo.svg" alt="" width="38" height="38">
       </div>
       <div class="brand-text">
-        <h1 class="brand-title">QUẢN LÝ ĐƠN HÀNG CỦA MAY <img src="./assets/may-heart.webp" alt="" width="18" height="18"></h1>
-        <p class="brand-sub">Gọn đơn hàng · Rõ thanh toán · Dễ theo dõi.</p>
+        <h1 class="brand-title">Quản lý đơn hàng của May <img src="./assets/may-heart.webp" alt="" width="18" height="18"></h1>
+        <p class="brand-sub">Gọn đơn hàng. Rõ thanh toán. Dễ theo dõi.</p>
       </div>
     </a>
-    <div class="brand-actions">
-      <div class="theme-picker-wrap" id="themePickerWrap">
-        <button type="button" id="themeBtn" class="glass-pill theme-pill" aria-expanded="false" aria-label="Đổi màu chủ đề">
-          <span class="theme-dots-mini" aria-hidden="true">
-            <i style="background:#0a84ff"></i>
-            <i style="background:#7c3aed"></i>
-            <i style="background:#f43f5e"></i>
-            <i style="background:#10b981"></i>
-          </span>
-        </button>
-        <div id="themePopover" class="theme-popover glass-surface theme-glow spring-pop" hidden>
-          <p class="theme-popover-title">Màu nhấn &amp; ánh sáng</p>
-          <div class="theme-swatches" id="themeSwatches">
-            <button type="button" class="swatch-btn is-selected" data-accent="#0a84ff" data-rgb="10, 132, 255" style="background:#0a84ff" aria-label="Xanh Apple"></button>
-            <button type="button" class="swatch-btn" data-accent="#7c3aed" data-rgb="124, 58, 237" style="background:#7c3aed" aria-label="Tím Lavender"></button>
-            <button type="button" class="swatch-btn" data-accent="#f43f5e" data-rgb="244, 63, 94" style="background:#f43f5e" aria-label="Hồng San Hô"></button>
-            <button type="button" class="swatch-btn" data-accent="#10b981" data-rgb="16, 185, 129" style="background:#10b981" aria-label="Ngọc Lục Bảo"></button>
-          </div>
-        </div>
-      </div>
-      <button type="button" id="actionsBtn" class="glass-pill" aria-expanded="false" aria-haspopup="dialog">Thao tác</button>
-    </div>
+    <button id="actionsBtn" class="glass-pill" aria-haspopup="dialog" aria-expanded="false">Thao tác</button>
   </header>
 
   <div class="sticky-dock glass-surface theme-glow">
@@ -71,30 +51,20 @@
 
   </div><!-- .app-masthead -->
 
-  <main class="app-shell">
+  <main id="main" class="app-shell">
     <section class="orders-toolbar glass-surface theme-glow" aria-label="Công cụ đơn hàng">
+      <p>Quản lý đơn hàng</p><h2>Danh sách đơn hàng</h2>
       <div class="toolbar-top">
         <span class="sync-badge"><i class="sync-dot" aria-hidden="true"></i>Đã đồng bộ (Demo local)</span>
         <div class="toolbar-btns">
           <button type="button" id="filterToggleBtn" class="glass-pill">Bộ lọc</button>
           <button type="button" id="exportAllCsvBtn" class="glass-pill">Xuất tất cả CSV</button>
-          <a class="glass-pill is-primary" href="./order.html">+ Thêm đơn</a>
+          <a class="glass-pill is-primary" href="./order.html">Thêm đơn</a>
         </div>
       </div>
 
-      <!-- Lọc theo thời gian & Bộ lọc -->
-      <div id="filterPanel" class="filter-panel" hidden>
-        <div class="form-field">
-          <label for="fSort">Sắp xếp</label>
-          <select id="fSort">
-            <option value="newest">Mới nhất</option>
-            <option value="oldest">Cũ nhất</option>
-            <option value="amount-asc">Số tiền thấp đến cao</option>
-            <option value="amount-desc">Số tiền cao đến thấp</option>
-          </select>
-        </div>
-        <div class="form-field">
-          <label for="fDateMode">Lọc theo thời gian</label>
+      <details><summary>Lọc theo thời gian</summary><p>Theo ngày tạo đơn · Giờ Việt Nam (UTC+7)</p>        <div class="form-field">
+          <label for="fDateMode">Chế độ lọc</label>
           <select id="fDateMode">
             <option value="all">Tất cả thời gian</option>
             <option value="month">Theo tháng / năm</option>
@@ -106,9 +76,18 @@
             <label for="fMonth">Tháng</label>
             <select id="fMonth">
               <option value="">Cả năm</option>
-              <option value="12">Tháng 12</option>
-              <option value="11">Tháng 11</option>
-              <option value="10">Tháng 10</option>
+              <option value="01">Tháng 1</option>
+<option value="02">Tháng 2</option>
+<option value="03">Tháng 3</option>
+<option value="04">Tháng 4</option>
+<option value="05">Tháng 5</option>
+<option value="06">Tháng 6</option>
+<option value="07">Tháng 7</option>
+<option value="08">Tháng 8</option>
+<option value="09">Tháng 9</option>
+<option value="10">Tháng 10</option>
+<option value="11">Tháng 11</option>
+<option value="12">Tháng 12</option>
             </select>
           </div>
           <div class="form-field">
@@ -119,7 +98,20 @@
         <div id="rangeFilterBox" class="form-row-2" style="grid-column:1/-1;" hidden>
           <div class="form-field"><label for="fFrom">Từ ngày</label><input id="fFrom" type="date"></div>
           <div class="form-field"><label for="fTo">Đến ngày</label><input id="fTo" type="date"></div>
+        </div></details>
+      <!-- Lọc theo thời gian & Bộ lọc -->
+      <div id="filterPanel" class="filter-panel" hidden>
+        <div class="form-field">
+          <label for="fSort">Sắp xếp</label>
+          <select id="fSort">
+            <option value="newest">Mới nhất</option>
+            <option value="oldest">Cũ nhất</option>
+            <option value="amount-asc">Số tiền thấp đến cao</option>
+            <option value="amount-desc">Số tiền cao đến thấp</option>
+          </select>
         </div>
+        <label>Giao hàng<select id="deliveryFilter"><option value="all">Tất cả trạng thái</option><option>Đã giao</option><option>Chưa giao</option><option>Chưa rõ</option><option>Đã hủy</option></select></label>
+        <a class="glass-pill" href="./orders.html">Xóa bộ lọc</a>
       </div>
 
       <div class="filter-pills" id="statusPills" role="group" aria-label="Lọc trạng thái đơn hàng">
@@ -127,6 +119,7 @@
         <button type="button" class="glass-pill" data-status="Chưa giao">Chưa giao</button>
         <button type="button" class="glass-pill" data-status="Đã giao">Đã giao</button>
         <button type="button" class="glass-pill" data-status="Đã hủy">Đã hủy</button>
+        <button class="glass-pill" data-status="unreceived">Chưa Hoa Hồng</button>
       </div>
       <div class="pagination-bar">
         <span class="result-count" id="resultSummary">0 đơn</span>
@@ -166,14 +159,14 @@
     </div>
 
     <footer class="app-footer">
-      demo-liquid-glass-iphone v0.4, chỉ demo
+      demo-liquid-glass-iphone v0.5, chỉ demo
     </footer>
   </main>
 
   <script src="./js/data-sample.js"></script>
-  <script src="./js/store.js?v=0.4"></script>
-  <script src="./js/shell.js?v=0.4"></script>
+  <script src="./js/store.js?v=0.5"></script>
+  <script src="./js/shell.js?v=0.5"></script>
   <script src="./js/search.js"></script>
-  <script src="./js/page-orders.js?v=0.4"></script>
+  <script src="./js/page-orders.js?v=0.5"></script>
 </body>
 </html>

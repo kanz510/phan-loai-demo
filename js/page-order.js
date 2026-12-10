@@ -57,9 +57,9 @@
       }
     }
     if (/ck|chuyển khoản/i.test(raw)) fPayIn.value = "CK";
-    else if (/momo/i.test(raw)) fPayIn.value = "Ví MoMo";
+
     else if (/cod/i.test(raw)) fPayIn.value = "COD";
-    else if (/thẻ/i.test(raw)) fPayIn.value = "Thẻ";
+    else if (/chưa thanh toán/i.test(raw)) fPayIn.value = "Chưa thanh toán";
 
     if (/đã giao/i.test(raw)) fDelIn.value = "Đã giao";
     else if (/đã hủy/i.test(raw)) fDelIn.value = "Đã hủy";
@@ -78,6 +78,7 @@
       fItem.value = target.items;
       fPrice.value = String(Number(target.amount || 0) / 1000);
       fCommission.value = String(Number(target.commission || 0) / 1000);
+      if (!Array.from(fPayIn.options).some(option => option.value === target.payment)) fPayIn.add(new Option(target.payment));
       fPayIn.value = target.payment;
       fDelIn.value = target.status;
       fNote.value = target.note || "";
