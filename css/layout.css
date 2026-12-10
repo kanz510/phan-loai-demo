@@ -19,7 +19,23 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Brand header (cuộn tự nhiên để thanh sticky bên dưới không quá cao che thẻ đầu) */
+/* On wider screens the dock alone sticks. */
+.app-masthead { display: contents; }
+
+@media (max-width: 719px) {
+  .app-masthead {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .app-masthead .brand-header {
+    position: relative;
+    z-index: 1;
+    background: rgba(255, 248, 253, .9);
+  }
+  .app-masthead .sticky-dock { position: relative; z-index: auto; }
+}
 .brand-header {
   max-width: 960px;
   margin: 0 auto;
@@ -776,7 +792,8 @@ body {
 }
 
 .expand-toggle {
-  min-height: 36px;
+  min-height: 44px;
+  min-width: 44px;
   padding: 0 10px;
   border-radius: 999px;
   border: 1px solid rgba(var(--accent-rgb), 0.25);
@@ -1152,4 +1169,19 @@ dialog.glass-modal::backdrop {
   font-size: 12.5px;
   font-weight: 600;
   color: var(--ink-secondary);
+}
+
+.order-check-target {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  margin: -8px 0 -8px -6px;
+  cursor: pointer;
+}
+.order-check-target .order-check { margin: 0; }
+
+button.glass-pill[data-card-act="toggle-status"] {
+  min-width: 44px;
+  min-height: 44px;
 }

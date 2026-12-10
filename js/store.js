@@ -180,7 +180,7 @@ window.DemoStore = (function () {
         '<div class="order-summary" data-toggle="' + escapeHtml(o.id) + '">' +
           '<div class="order-top-line">' +
             '<div class="order-left">' +
-              '<input type="checkbox" class="order-check" data-check="' + escapeHtml(o.id) + '" ' + (isSelected ? "checked" : "") + ' aria-label="Chọn đơn ' + escapeHtml(o.customer) + '">' +
+              '<label class="order-check-target"><input type="checkbox" class="order-check" data-check="' + escapeHtml(o.id) + '" ' + (isSelected ? "checked" : "") + ' aria-label="Chọn đơn ' + escapeHtml(o.customer) + '"></label>' +
               '<div class="order-customer">' + escapeHtml(o.customer) + '</div>' +
             '</div>' +
             '<span class="status-badge ' + badgeClass + '">' + escapeHtml(o.status) + '</span>' +

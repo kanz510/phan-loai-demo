@@ -131,6 +131,8 @@
       return;
     }
 
+    if (e.target.closest(".order-check-target")) return;
+
     const actBtn = e.target.closest("[data-card-act]");
     if (actBtn) {
       e.stopPropagation();

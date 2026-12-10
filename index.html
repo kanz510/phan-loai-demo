@@ -7,11 +7,12 @@
   <link rel="icon" type="image/svg+xml" href="./kem-may-logo.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="stylesheet" href="./css/glass.css?v=0.3.2">
-  <link rel="stylesheet" href="./css/layout.css?v=0.3.2">
+  <link rel="stylesheet" href="./css/layout.css?v=0.4">
 </head>
 <body data-page="index">
   <div class="bg-canvas" aria-hidden="true"></div>
 
+  <div class="app-masthead">
   <header class="brand-header">
     <a class="brand" href="./index.html">
       <div class="brand-badge" aria-hidden="true">
@@ -68,6 +69,8 @@
     </div>
   </div>
 
+  </div><!-- .app-masthead -->
+
   <main class="app-shell">
     <!-- Banner Hero KEM & MAY -->
     <section class="hero-card glass-surface theme-glow" aria-label="Chào mừng">
@@ -112,7 +115,7 @@
         <div class="stat-tile">
           <span class="stat-label">Hoa hồng đã nhận</span>
           <span class="stat-value is-accent" id="statCommission">0₫</span>
-          <span class="stat-sub" id="statCommissionExpected">Dự kiến: 0₫</span>
+          <span class="stat-sub" id="statCommissionExpected">Tổng hoa hồng dự kiến: 0₫</span>
         </div>
       </div>
     </section>
@@ -141,7 +144,7 @@
     <!-- Banner nhắc hoa hồng + nút Mở trò chuyện với Em Kem -->
     <div class="commission-banner">
       <span>May ơi, còn <strong>45 đơn</strong> chưa nhận hoa hồng nhé!!! <img src="./assets/may-heart.webp" alt="" width="18" height="18" style="vertical-align:middle;"></span>
-      <button type="button" id="openEmKemChatBtn" class="glass-pill is-primary" style="min-height:40px;padding:0 12px;font-size:12.5px;">Mở trò chuyện với Em Kem</button>
+      <button type="button" id="openEmKemChatBtn" class="glass-pill is-primary" style="min-height:44px;padding:0 12px;font-size:12.5px;">Mở trò chuyện với Em Kem</button>
     </div>
 
     <!-- Chồng thông báo thật -->
@@ -157,14 +160,14 @@
     <section id="indexOrdersList" class="orders-list" aria-live="polite"></section>
 
     <footer class="app-footer">
-      demo-liquid-glass-iphone v0.3, chỉ demo.
+      demo-liquid-glass-iphone v0.4, chỉ demo
     </footer>
   </main>
 
   <script src="./js/data-sample.js"></script>
-  <script src="./js/store.js"></script>
-  <script src="./js/shell.js"></script>
+  <script src="./js/store.js?v=0.4"></script>
+  <script src="./js/shell.js?v=0.4"></script>
   <script src="./js/search.js"></script>
-  <script src="./js/page-index.js"></script>
+  <script src="./js/page-index.js?v=0.4"></script>
 </body>
 </html>
